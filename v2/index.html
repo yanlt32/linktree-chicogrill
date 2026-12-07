@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Chico Grill · Burger artesanal e espetos em São Paulo</title>
+    <meta name="description" content="Peça pelo site, iFood ou Keeta, veja o cardápio e encontre a unidade Chico Grill mais perto." />
+    <meta name="theme-color" content="#0b0a09" />
+    <link rel="icon" href="../image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0a09;
+        --surface: #161412;
+        --surface-2: #1f1c19;
+        --line: rgba(255, 255, 255, 0.08);
+        --ink: #f6f1ea;
+        --muted: #a39d95;
+        --accent: #ff5b14;
+        --accent-deep: #e0401a;
+        --r-lg: 26px;
+        --r-md: 18px;
+        --r-sm: 12px;
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.45;
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; text-decoration: none; }
+      img { display: block; max-width: 100%; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+
+      .page {
+        width: 100%;
+        max-width: 460px;
+        margin: 0 auto;
+        padding: max(14px, env(safe-area-inset-top)) 16px 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      /* ── entrada única ao carregar ── */
+      .page > * { animation: rise 0.7s var(--ease) both; }
+      .page > *:nth-child(2) { animation-delay: 0.06s; }
+      .page > *:nth-child(3) { animation-delay: 0.12s; }
+      .page > *:nth-child(4) { animation-delay: 0.18s; }
+      .page > *:nth-child(5) { animation-delay: 0.24s; }
+      .page > *:nth-child(n + 6) { animation-delay: 0.3s; }
+      @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+      /* ── TOPO ── */
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 4px 2px;
+      }
+      .brand { display: flex; align-items: center; gap: 12px; }
+      .brand-mark {
+        width: 46px; height: 46px; border-radius: 50%;
+        overflow: hidden; background: #000;
+        box-shadow: 0 0 0 1px var(--line);
+      }
+      .brand-mark img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.55); }
+      .brand-name {
+        font-weight: 850; font-stretch: 80%;
+        font-size: 1.2rem; letter-spacing: 0.01em; text-transform: uppercase; line-height: 1;
+      }
+      .brand-sub { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+      .icon-btn {
+        width: 44px; height: 44px; border-radius: 50%;
+        display: grid; place-items: center;
+        background: var(--surface); border: 1px solid var(--line);
+        transition: transform 0.2s var(--ease), background 0.2s;
+      }
+      .icon-btn img { width: 22px; height: 22px; }
+      .icon-btn.ig img { filter: brightness(0) invert(1); }
+      .top-actions { display: flex; gap: 8px; }
+      .icon-btn:hover { transform: translateY(-2px); background: var(--surface-2); }
+      .icon-btn:active { transform: scale(0.94); }
+
+      /* ── STORIES (carrossel com vídeo/fotos) ── */
+      .story {
+        position: relative;
+        aspect-ratio: 4 / 5;
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        background: #000;
+        isolation: isolate;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: manipulation;
+      }
+      .slide {
+        position: absolute; inset: 0;
+        opacity: 0;
+        transition: opacity 0.6s ease;
+      }
+      .slide.on { opacity: 1; }
+      .slide img, .slide video {
+        width: 100%; height: 100%; object-fit: cover;
+        transform: scale(1.12);
+      }
+      .slide.on img, .slide.on video { animation: drift 6s linear both; }
+      @keyframes drift { from { transform: scale(1.12) translate3d(2%, 1%, 0); } to { transform: scale(1.02) translate3d(0, 0, 0); } }
+      .story::after {
+        content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+        background:
+          linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 26%),
+          linear-gradient(0deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.25) 42%, rgba(0,0,0,0) 62%);
+      }
+      .story-head {
+        position: absolute; top: 14px; left: 14px; right: 14px; z-index: 3;
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      }
+      .story-tag {
+        display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px;
+        background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        font-weight: 800; font-stretch: 75%; text-transform: uppercase;
+        font-size: 0.95rem; letter-spacing: 0.04em;
+      }
+      .story-tag b { color: var(--accent); font-weight: 800; margin-left: 0.3em; }
+      .pill-link {
+        display: inline-flex; align-items: center; gap: 8px;
+        min-height: 36px; padding: 0 8px 0 14px; border-radius: 999px;
+        background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        font-size: 0.82rem; font-weight: 600;
+        transition: background 0.2s, transform 0.2s var(--ease);
+      }
+      .pill-link:hover { background: rgba(0, 0, 0, 0.75); }
+      .pill-link:active { transform: scale(0.96); }
+      .pill-link .arr {
+        width: 22px; height: 22px; border-radius: 50%; background: #fff; color: #000;
+        display: grid; place-items: center; font-size: 0.8rem; font-weight: 800;
+      }
+      .story-copy {
+        position: absolute; left: 16px; right: 16px; bottom: 30px; z-index: 3;
+        display: flex; flex-direction: column; align-items: center; gap: 14px;
+        text-align: center;
+      }
+      .story-title {
+        font-weight: 900; font-stretch: 70%;
+        font-size: clamp(2.3rem, 11vw, 3.1rem);
+        line-height: 0.92; text-transform: uppercase; letter-spacing: -0.005em;
+        text-wrap: balance;
+      }
+      .story-title .hl { color: var(--accent); }
+      .story-item {
+        display: inline-flex; align-items: center; gap: 10px;
+        min-height: 44px; padding: 0 6px 0 16px; border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        font-size: 0.9rem; white-space: nowrap; max-width: 100%;
+        transition: background 0.2s, transform 0.2s var(--ease);
+      }
+      .story-item:hover { background: rgba(255, 255, 255, 0.22); }
+      .story-item:active { transform: scale(0.97); }
+      .story-item .k { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+      .story-item .n { font-weight: 700; }
+      .story-item .p { font-weight: 800; }
+      .story-item .arr {
+        width: 32px; height: 32px; border-radius: 50%; background: #fff; color: #000;
+        display: grid; place-items: center; font-weight: 800;
+      }
+      .bars {
+        position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 3;
+        display: flex; gap: 5px;
+      }
+      .bar { flex: 1; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.28); overflow: hidden; }
+      .bar i { display: block; height: 100%; width: 0; background: #fff; }
+      .bar.done i { width: 100%; }
+      .tap { position: absolute; top: 60px; bottom: 90px; width: 35%; z-index: 2; background: none; border: 0; cursor: pointer; }
+      .tap.prev { left: 0; }
+      .tap.next { right: 0; }
+
+      /* ── CUPOM / DELIVERY PRÓPRIO ── */
+      .ticket {
+        position: relative;
+        border-radius: var(--r-lg);
+        background:
+          radial-gradient(120% 140% at 100% 0%, rgba(255, 140, 60, 0.55) 0%, rgba(255, 91, 20, 0) 55%),
+          linear-gradient(135deg, var(--accent-deep) 0%, var(--accent) 100%);
+        color: #fff;
+        overflow: hidden;
+        transition: transform 0.25s var(--ease), box-shadow 0.25s;
+      }
+      .ticket:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -18px rgba(255, 91, 20, 0.7); }
+      .ticket-main { padding: 18px 18px 16px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+      .ticket-k {
+        display: inline-flex; align-items: center; gap: 6px;
+        font-size: 0.7rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+        background: rgba(0, 0, 0, 0.22); padding: 5px 10px 5px 8px; border-radius: 999px; margin-bottom: 10px;
+      }
+      .ticket-k svg { width: 13px; height: 13px; }
+      .ticket-wa {
+        display: flex; align-items: center; gap: 12px;
+        margin: 12px 12px 12px; padding: 10px 12px; border-radius: var(--r-sm);
+        background: rgba(0, 0, 0, 0.22);
+        transition: background 0.2s, transform 0.2s var(--ease);
+      }
+      .ticket-wa:hover { background: rgba(0, 0, 0, 0.34); }
+      .ticket-wa:active { transform: scale(0.98); }
+      .wa-ic { width: 40px; height: 40px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex-shrink: 0; }
+      .wa-ic img { width: 24px; height: 24px; }
+      .wa-txt { flex: 1; display: flex; flex-direction: column; line-height: 1.15; }
+      .wa-k { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; }
+      .wa-n { font-weight: 900; font-stretch: 80%; font-size: 1.45rem; letter-spacing: 0.01em; }
+      .wa-go { font-weight: 800; transition: transform 0.2s var(--ease); }
+      .ticket-wa:hover .wa-go { transform: translateX(3px); }
+      .ticket-title {
+        font-weight: 900; font-stretch: 68%;
+        font-size: 2.5rem; line-height: 0.9; text-transform: uppercase;
+      }
+      .ticket-sub { font-size: 0.85rem; opacity: 0.9; margin-top: 6px; }
+      .btn-light {
+        flex-shrink: 0;
+        display: inline-flex; align-items: center; gap: 8px;
+        min-height: 44px; padding: 0 16px; border-radius: var(--r-sm);
+        background: #fff; color: #120a05;
+        font-weight: 800; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase;
+        transition: transform 0.2s var(--ease);
+      }
+      .btn-light:hover { transform: translateX(2px); }
+      .btn-light:active { transform: scale(0.96); }
+      .ticket-cut {
+        position: relative; height: 0; border-top: 2px dashed rgba(255, 255, 255, 0.35); margin: 0 18px;
+      }
+      .ticket-cut::before, .ticket-cut::after {
+        content: ""; position: absolute; top: -12px; width: 22px; height: 22px; border-radius: 50%;
+        background: var(--bg);
+      }
+      .ticket-cut::before { left: -30px; }
+      .ticket-cut::after { right: -30px; }
+      .ticket-perks { display: grid; grid-template-columns: repeat(3, 1fr); padding: 12px 6px 14px; }
+      .perk {
+        display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
+        font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      }
+      .perk + .perk { border-left: 1px solid rgba(255, 255, 255, 0.25); }
+      .perk svg { width: 18px; height: 18px; }
+
+      /* ── APPS DE DELIVERY ── */
+      .apps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .app {
+        position: relative;
+        display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+        min-height: 132px; padding: 14px; border-radius: var(--r-md);
+        background: var(--surface); border: 1px solid var(--line);
+        transition: transform 0.25s var(--ease), border-color 0.25s, background 0.25s;
+      }
+      .app:hover { transform: translateY(-2px); }
+      .app:active { transform: scale(0.98); }
+      .app.ifood:hover { border-color: rgba(234, 29, 44, 0.55); background: #1c1212; }
+      .app.keeta:hover { border-color: rgba(255, 209, 0, 0.55); background: #1c1a10; }
+      .app-icon {
+        width: 48px; height: 48px; border-radius: 14px;
+        display: grid; place-items: center;
+      }
+      .ifood .app-icon { background: #ea1d2c; }
+      .ifood .app-icon img { width: 30px; filter: brightness(0) invert(1); }
+      /* Keeta: sem ícone oficial no kit. Troque este bloco pelo arquivo do ícone oficial (keeta.svg/png). */
+      .keeta .app-icon {
+        background: #ffd100; color: #111;
+        font-weight: 900; font-stretch: 75%; font-size: 0.85rem; letter-spacing: -0.01em;
+      }
+      .app-name { font-weight: 800; font-size: 1.05rem; line-height: 1.1; }
+      .app-cta { font-size: 0.8rem; color: var(--muted); margin-top: 3px; display: flex; align-items: center; gap: 6px; }
+      .app-go {
+        position: absolute; top: 14px; right: 14px;
+        width: 30px; height: 30px; border-radius: 50%;
+        display: grid; place-items: center;
+        background: var(--surface-2); color: var(--ink); font-weight: 800; font-size: 0.85rem;
+        transition: transform 0.25s var(--ease), background 0.25s;
+      }
+      .app:hover .app-go { transform: rotate(-45deg); }
+      .ifood:hover .app-go { background: #ea1d2c; }
+      .keeta:hover .app-go { background: #ffd100; color: #111; }
+
+      /* ── CARDÁPIO ── */
+      .menu {
+        display: grid; grid-template-columns: 112px 1fr; align-items: stretch;
+        border-radius: var(--r-md); overflow: hidden;
+        background: var(--surface); border: 1px solid var(--line);
+        transition: transform 0.25s var(--ease), border-color 0.25s;
+      }
+      .menu:hover { transform: translateY(-2px); border-color: rgba(255, 91, 20, 0.45); }
+      .menu:active { transform: scale(0.99); }
+      .menu-thumb { overflow: hidden; background: #000; }
+      .menu-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: transform 0.5s var(--ease); }
+      .menu:hover .menu-thumb img { transform: scale(1.03); }
+      .menu-body { padding: 14px 16px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+      .menu-title { font-weight: 850; font-stretch: 78%; font-size: 1.35rem; text-transform: uppercase; line-height: 1; }
+      .menu-prices { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+      .menu-prices span { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed var(--line); padding-bottom: 4px; }
+      .menu-prices b { color: var(--ink); font-weight: 700; }
+      .menu-open { font-size: 0.8rem; font-weight: 700; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; }
+
+      /* ── LOJAS ── */
+      .stores {
+        border-radius: var(--r-md);
+        background: var(--surface); border: 1px solid var(--line);
+        padding: 16px 16px 8px;
+      }
+      .stores-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 6px; }
+      .stores-title { font-weight: 850; font-stretch: 78%; font-size: 1.35rem; text-transform: uppercase; line-height: 1; }
+      .stores-count { font-size: 0.8rem; color: var(--muted); }
+      .store {
+        display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px;
+        padding: 12px 0; border-top: 1px solid var(--line);
+      }
+      .store:first-of-type { border-top: 0; }
+      .store-name { font-weight: 700; font-size: 1rem; }
+      .store-meta { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+      .store-map {
+        display: inline-flex; align-items: center; gap: 8px;
+        min-height: 40px; padding: 0 12px; border-radius: var(--r-sm);
+        background: var(--surface-2); border: 1px solid var(--line);
+        font-size: 0.8rem; font-weight: 700;
+        transition: transform 0.2s var(--ease), border-color 0.2s;
+      }
+      .store-map img { width: 14px; height: 20px; }
+      .store-map:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.25); }
+      .store-map:active { transform: scale(0.96); }
+      .stores-all {
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 48px; margin: 6px -8px 0; border-radius: var(--r-sm);
+        font-weight: 700; font-size: 0.9rem;
+        transition: background 0.2s;
+      }
+      .stores-all { width: calc(100% + 16px); background: none; border: 0; color: inherit; font: inherit; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+      .stores-all:hover { background: var(--surface-2); }
+      .stores-all:active { transform: scale(0.98); }
+
+      /* ── MODAL UNIDADES (bottom sheet) ── */
+      .sheet-overlay {
+        position: fixed; inset: 0; z-index: 100;
+        display: flex; align-items: flex-end; justify-content: center;
+        background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px);
+        opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0.25s;
+      }
+      .sheet-overlay.open { opacity: 1; visibility: visible; }
+      .sheet {
+        width: 100%; max-width: 520px; max-height: 90vh;
+        display: flex; flex-direction: column;
+        background: var(--surface); border: 1px solid var(--line); border-bottom: 0;
+        border-radius: 26px 26px 0 0; overflow: hidden;
+        transform: translateY(100%); transition: transform 0.4s var(--ease);
+      }
+      .sheet-overlay.open .sheet { transform: none; }
+      .sheet-handle { width: 40px; height: 4px; border-radius: 4px; background: rgba(255,255,255,0.18); margin: 10px auto 0; flex-shrink: 0; }
+      .sheet-head { padding: 12px 16px 12px; border-bottom: 1px solid var(--line); flex-shrink: 0; }
+      .sheet-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+      .sheet-title { font-weight: 900; font-stretch: 72%; font-size: 1.7rem; text-transform: uppercase; line-height: 1; }
+      .sheet-close {
+        width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line);
+        background: var(--surface-2); color: var(--ink); display: grid; place-items: center; cursor: pointer;
+        transition: background 0.2s, transform 0.2s var(--ease);
+      }
+      .sheet-close svg { width: 18px; height: 18px; }
+      .sheet-close:hover { background: var(--accent); }
+      .sheet-close:active { transform: scale(0.92); }
+      .sheet-search {
+        display: flex; align-items: center; gap: 10px;
+        height: 46px; padding: 0 14px; border-radius: var(--r-sm);
+        background: var(--bg); border: 1px solid var(--line); color: var(--muted);
+        transition: border-color 0.2s;
+      }
+      .sheet-search:focus-within { border-color: var(--accent); }
+      .sheet-search svg { width: 18px; height: 18px; flex-shrink: 0; }
+      .sheet-search input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--ink); font: inherit; font-size: 16px; }
+      .sheet-search input::placeholder { color: #6b655e; }
+      .chips { display: flex; gap: 6px; overflow-x: auto; margin: 10px -16px 0; padding: 0 16px 2px; scrollbar-width: none; }
+      .chips::-webkit-scrollbar { display: none; }
+      .chip {
+        flex-shrink: 0; min-height: 36px; padding: 0 14px; border-radius: 999px;
+        background: var(--surface-2); border: 1px solid var(--line); color: var(--muted);
+        font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+        transition: background 0.15s, color 0.15s, border-color 0.15s;
+      }
+      .chip:hover { color: var(--ink); border-color: rgba(255,255,255,0.2); }
+      .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .sheet-body { flex: 1; overflow-y: auto; padding: 12px 16px calc(24px + env(safe-area-inset-bottom)); overscroll-behavior: contain; }
+      .sheet-count { font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
+      .sheet-count b { color: var(--accent); }
+      .region {
+        font-weight: 800; font-stretch: 78%; font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--accent); padding: 16px 0 6px;
+      }
+      .region {
+        position: sticky; top: -12px; z-index: 1; background: var(--surface);
+      }
+      .unit {
+        display: flex; align-items: center; gap: 12px;
+        padding: 11px 0; border-bottom: 1px solid var(--line);
+      }
+      .unit-info { flex: 1; min-width: 0; }
+      .unit-name { font-weight: 700; font-size: 0.98rem; }
+      .unit-meta { font-size: 0.8rem; color: var(--muted); margin-top: 1px; line-height: 1.35; }
+      .unit-actions { display: flex; gap: 6px; flex-shrink: 0; }
+      .u-btn {
+        width: 40px; height: 40px; border-radius: 50%;
+        display: grid; place-items: center;
+        background: var(--surface-2); border: 1px solid var(--line);
+        transition: transform 0.2s var(--ease), border-color 0.2s;
+      }
+      .u-btn img { width: 18px; height: 18px; object-fit: contain; }
+      .u-btn:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.25); }
+      .u-btn:active { transform: scale(0.94); }
+      .u-btn.wa:hover { border-color: rgba(37, 211, 102, 0.6); }
+      .u-btn.ifd:hover { border-color: rgba(234, 29, 44, 0.6); }
+      .empty { text-align: center; color: var(--muted); padding: 40px 0; }
+      .stores-all .u { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.3s var(--ease); }
+      .stores-all:hover .u { background-size: 100% 1px; }
+
+      /* ── RODAPÉ ── */
+      .foot { text-align: center; padding-top: 10px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+      .foot-line {
+        font-weight: 900; font-stretch: 68%; text-transform: uppercase;
+        font-size: 1.9rem; line-height: 0.95; color: #3a342e;
+      }
+      .foot-links { display: flex; gap: 18px; font-size: 0.85rem; color: var(--muted); }
+      .foot-links a { min-height: 44px; display: inline-flex; align-items: center; transition: color 0.2s; }
+      .foot-links a:hover { color: var(--ink); }
+      .credits { font-size: 0.66rem; color: #5b554f; max-width: 40ch; }
+      .credits a { text-decoration: underline; }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+        .slide img, .slide video { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <!-- TOPO -->
+      <header class="top">
+        <div class="brand">
+          <div class="brand-mark"><img src="../image.png" alt="Logo Chico Grill" /></div>
+          <div>
+            <div class="brand-name">Chico Grill</div>
+            <div class="brand-sub">Burger e espetos · desde 2000</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <a class="icon-btn ig" href="https://www.instagram.com/chicogrill_01/" target="_blank" rel="noopener" aria-label="Instagram @chicogrill_01">
+            <img src="icons/instagram.svg" alt="" />
+          </a>
+        </div>
+      </header>
+
+      <!-- STORIES: fotos ou vídeos passando, estilo Instagram.
+           Para usar VÍDEO num slide, adicione video:"arquivo.mp4" no array SLIDES lá embaixo
+           (o vídeo roda mudo, em loop, e a foto vira o poster). -->
+      <section class="story" id="story" aria-roledescription="carrossel" aria-label="Destaques do cardápio">
+        <div id="slides"></div>
+        <div class="story-head">
+          <div class="story-tag">Chamaa <b>bebê!</b></div>
+          <a class="pill-link" href="#pedir">
+            Pedir agora <span class="arr" aria-hidden="true">›</span>
+          </a>
+        </div>
+        <button class="tap prev" type="button" aria-label="Destaque anterior"></button>
+        <button class="tap next" type="button" aria-label="Próximo destaque"></button>
+        <div class="story-copy">
+          <h1 class="story-title" id="storyTitle">Burger de costela <span class="hl">na brasa</span></h1>
+          <a class="story-item" id="storyItem" href="../cardapio.jpg" target="_blank">
+            <span class="k">Cardápio</span>
+            <span class="n" id="storyName">Big Jojo</span>
+            <span class="p" id="storyPrice">R$ 29</span>
+            <span class="arr" aria-hidden="true">›</span>
+          </a>
+        </div>
+        <div class="bars" id="bars"></div>
+      </section>
+
+      <!-- DELIVERY PRÓPRIO — SÓ MOEMA (estilo cupom) -->
+      <section class="ticket" id="pedir" aria-labelledby="ticketTitle">
+        <div class="ticket-main">
+          <div>
+            <div class="ticket-k">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              Exclusivo Moema
+            </div>
+            <h2 class="ticket-title" id="ticketTitle">Delivery<br />Moema</h2>
+            <div class="ticket-sub">Entregamos só na região de Moema · 20h às 2h</div>
+          </div>
+          <a class="btn-light" href="https://chicogrill-moema.com" target="_blank" rel="noopener">Pedir <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="ticket-cut" aria-hidden="true"></div>
+        <a class="ticket-wa" href="https://api.whatsapp.com/send/?phone=5511915925731&text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20(Moema)." target="_blank" rel="noopener" aria-label="WhatsApp do delivery Moema: (11) 91592-5731">
+          <span class="wa-ic"><img src="icons/whatsapp.svg" alt="" /></span>
+          <span class="wa-txt">
+            <span class="wa-k">WhatsApp · só Moema</span>
+            <span class="wa-n">(11) 91592-5731</span>
+          </span>
+          <span class="wa-go" aria-hidden="true">→</span>
+        </a>
+      </section>
+
+      <!-- APPS DE DELIVERY -->
+      <div class="apps">
+        <a class="app ifood" href="https://www.ifood.com.br/delivery/sao-paulo-sp/chicogrill-01-planalto-paulista/165cdd79-11f0-4eb8-8265-58d3569be6b4?utm_medium=share" target="_blank" rel="noopener">
+          <span class="app-icon"><img src="icons/ifood.svg" alt="" /></span>
+          <span class="app-go" aria-hidden="true">→</span>
+          <span>
+            <span class="app-name" style="display:block">iFood</span>
+            <span class="app-cta">Pedir pelo app</span>
+          </span>
+        </a>
+        <a class="app keeta" href="https://url-eu.mykeeta.com/Ujk6dSuz" target="_blank" rel="noopener">
+          <span class="app-icon" aria-hidden="true">Keeta</span>
+          <span class="app-go" aria-hidden="true">→</span>
+          <span>
+            <span class="app-name" style="display:block">Keeta</span>
+            <span class="app-cta">Pedir pelo app</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- CARDÁPIO -->
+      <a class="menu" href="../cardapio.jpg" target="_blank">
+        <div class="menu-thumb"><img src="../cardapio.jpg" alt="Cardápio Chico Grill" loading="lazy" /></div>
+        <div class="menu-body">
+          <div class="menu-title">Cardápio</div>
+          <div class="menu-prices">
+            <span>Burgers <b>R$ 15 a 39</b></span>
+            <span>Espetos <b>R$ 11</b></span>
+          </div>
+          <div class="menu-open">Ver completo →</div>
+        </div>
+      </a>
+
+      <!-- LOJAS (só exemplos) -->
+      <section class="stores" aria-labelledby="storesTitle">
+        <div class="stores-head">
+          <h2 class="stores-title" id="storesTitle">Unidades</h2>
+          <span class="stores-count">40+ em SP</span>
+        </div>
+        <div class="store">
+          <div>
+            <div class="store-name">Moema</div>
+            <div class="store-meta">Alameda dos Pamaris · 20h às 2h</div>
+          </div>
+          <a class="store-map" href="https://www.google.com/maps/search/?api=1&query=Chico%20Grill%20Alameda%20dos%20Pamaris%20Moema" target="_blank" rel="noopener">
+            <img src="icons/google-maps.svg" alt="" /> Rota
+          </a>
+        </div>
+        <div class="store">
+          <div>
+            <div class="store-name">Vila Olímpia</div>
+            <div class="store-meta">Rua Gomes de Carvalho · 18h às 2h</div>
+          </div>
+          <a class="store-map" href="https://www.google.com/maps/search/?api=1&query=Chico%20Grill%20Rua%20Gomes%20de%20Carvalho%20Vila%20Ol%C3%ADmpia" target="_blank" rel="noopener">
+            <img src="icons/google-maps.svg" alt="" /> Rota
+          </a>
+        </div>
+        <div class="store">
+          <div>
+            <div class="store-name">Faria Lima</div>
+            <div class="store-meta">Av. Brig. Faria Lima · 10h às 3h</div>
+          </div>
+          <a class="store-map" href="https://www.google.com/maps/search/?api=1&query=Chico%20Grill%20Faria%20Lima" target="_blank" rel="noopener">
+            <img src="icons/google-maps.svg" alt="" /> Rota
+          </a>
+        </div>
+        <div class="store">
+          <div>
+            <div class="store-name">Pinheiros</div>
+            <div class="store-meta">Rua Butantã · 20h30 às 2h</div>
+          </div>
+          <a class="store-map" href="https://www.google.com/maps/search/?api=1&query=Chico%20Grill%20Rua%20Butant%C3%A3%20Pinheiros" target="_blank" rel="noopener">
+            <img src="icons/google-maps.svg" alt="" /> Rota
+          </a>
+        </div>
+        <button class="stores-all" type="button" id="openStores"><span class="u">Ver todas as unidades</span> <span aria-hidden="true">→</span></button>
+      </section>
+
+      <!-- RODAPÉ -->
+      <footer class="foot">
+        <div class="foot-line">Sabor que carrega história</div>
+        <div class="foot-links">
+          <a href="https://www.chicogrill.com.br/" target="_blank" rel="noopener">Site oficial</a>
+          <a href="https://www.instagram.com/chicogrill_01/" target="_blank" rel="noopener">@chicogrill_01</a>
+        </div>
+      </footer>
+    </main>
+
+    <!-- MODAL UNIDADES (mesma lógica do original: busca, filtro por região, Maps/WhatsApp/iFood) -->
+    <div class="sheet-overlay" id="storesSheet" aria-hidden="true">
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-head">
+          <div class="sheet-row">
+            <h2 class="sheet-title" id="sheetTitle">Nossas unidades</h2>
+            <button class="sheet-close" type="button" id="closeStores" aria-label="Fechar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+          <label class="sheet-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="storesSearch" placeholder="Buscar bairro ou região" aria-label="Buscar unidade por bairro ou região" />
+          </label>
+          <div class="chips" id="storesFilters" role="tablist" aria-label="Filtrar por região">
+            <button class="chip on" type="button" data-filter="todas">Todas</button>
+            <button class="chip" type="button" data-filter="Zona Sul">Zona Sul</button>
+            <button class="chip" type="button" data-filter="Zona Oeste">Zona Oeste</button>
+            <button class="chip" type="button" data-filter="Zona Norte">Zona Norte</button>
+            <button class="chip" type="button" data-filter="Zona Leste">Zona Leste</button>
+            <button class="chip" type="button" data-filter="Grande SP">Grande SP / ABC</button>
+            <button class="chip" type="button" data-filter="Interior">Interior</button>
+            <button class="chip" type="button" data-filter="Mega Loja">Mega Loja</button>
+          </div>
+        </div>
+        <div class="sheet-body">
+          <div class="sheet-count" id="storesCount"></div>
+          <div id="storesList"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /* ─── SLIDES DO STORIES ───
+         img: foto (ou poster do vídeo) · video: opcional, ex. "img/burger-1.mp4"
+         Fotos reais do site chicogrill.com.br. pos = enquadramento da foto no card vertical. */
+      const SLIDES = [
+        { img: "fotos/toguro-1200.jpg", pos: "46% 50%", alt: "Big Toguro, burger triplo de costela com cheddar e barbecue",
+          title: 'Triplo de costela. <span class="hl">Sem dó.</span>', name: "Big Toguro", price: "R$ 39" },
+        { img: "fotos/jojo-1200.jpg", pos: "45% 50%", alt: "Big Jojo, burger duplo de costela com cheddar",
+          title: 'Duplo, <span class="hl">escorrendo</span>', name: "Big Jojo", price: "R$ 29" },
+        { img: "fotos/naja-1200.jpg", pos: "40% 50%", alt: "Big Najila, burger artesanal de costela com cheddar e vinagrete",
+          title: 'O mais <span class="hl">pedido</span>', name: "Big Najila", price: "R$ 18" },
+        { img: "fotos/duplo-1200.jpg", pos: "36% 50%", alt: "Lanche de espeto no pão com molho especial",
+          title: 'Espeto <span class="hl">no pão</span>', name: "Lanche de espeto", price: "R$ 15" },
+        { img: "fotos/b-1200.jpg", pos: "55% 50%", alt: "Espetos de carne com limão, vinagrete e farofa",
+          title: 'Espeto <span class="hl">no ponto</span>', name: "Espetos", price: "R$ 11" },
+      ];
+      const DURATION = 4500;
+
+      const story = document.getElementById("story");
+      const slidesEl = document.getElementById("slides");
+      const barsEl = document.getElementById("bars");
+      const titleEl = document.getElementById("storyTitle");
+      const nameEl = document.getElementById("storyName");
+      const priceEl = document.getElementById("storyPrice");
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const slides = SLIDES.map((s, i) => {
+        const d = document.createElement("div");
+        d.className = "slide";
+        if (s.video) {
+          d.innerHTML = `<video src="${s.video}" poster="${s.img}" muted playsinline loop preload="metadata" aria-label="${s.alt}"></video>`;
+        } else {
+          d.innerHTML = `<img src="${s.img}" alt="${s.alt}" ${i ? "" : 'fetchpriority="high"'} />`;
+        }
+        if (s.pos) d.firstElementChild.style.objectPosition = s.pos;
+        slidesEl.appendChild(d);
+        const b = document.createElement("div");
+        b.className = "bar";
+        b.innerHTML = "<i></i>";
+        barsEl.appendChild(b);
+        return d;
+      });
+      const bars = [...barsEl.children];
+
+      let idx = 0, start = 0, elapsed = 0, paused = false, raf;
+
+      function show(n) {
+        idx = (n + SLIDES.length) % SLIDES.length;
+        slides.forEach((el, i) => {
+          el.classList.toggle("on", i === idx);
+          const v = el.querySelector("video");
+          if (v) i === idx ? v.play().catch(() => {}) : v.pause();
+        });
+        bars.forEach((b, i) => {
+          b.classList.toggle("done", i < idx);
+          b.firstChild.style.width = i < idx ? "100%" : "0";
+        });
+        const s = SLIDES[idx];
+        titleEl.innerHTML = s.title;
+        nameEl.textContent = s.name;
+        priceEl.textContent = s.price;
+        elapsed = 0;
+        start = performance.now();
+      }
+
+      function tick(now) {
+        if (!paused) {
+          const t = elapsed + (now - start);
+          bars[idx].firstChild.style.width = Math.min(100, (t / DURATION) * 100) + "%";
+          if (t >= DURATION) show(idx + 1);
+        }
+        raf = requestAnimationFrame(tick);
+      }
+
+      function pause() { if (!paused) { elapsed += performance.now() - start; paused = true; } }
+      function resume() { if (paused) { start = performance.now(); paused = false; } }
+
+      story.querySelector(".prev").addEventListener("click", () => show(idx - 1));
+      story.querySelector(".next").addEventListener("click", () => show(idx + 1));
+      // segurar o dedo pausa, como no Instagram
+      story.addEventListener("pointerdown", pause);
+      ["pointerup", "pointerleave", "pointercancel"].forEach((e) => story.addEventListener(e, resume));
+      document.addEventListener("visibilitychange", () => (document.hidden ? pause() : resume()));
+
+      show(0);
+      if (!reduce) raf = requestAnimationFrame(tick);
+
+      /* ─── UNIDADES (mesmos dados do index.html original) ─── */
+      const lojas = [
+        { num: 1, nome: "MOEMA", regiao: "Zona Sul", endereco: "Alameda dos Pamaris, 302", horario: "20h às 2h" },
+        { num: 2, nome: "VILA OLÍMPIA", regiao: "Zona Sul", endereco: "Rua Gomes de Carvalho, 1726", horario: "Segunda à sábado · 18h às 2h" },
+        { num: 3, nome: "FARIA LIMA", regiao: "Zona Sul", endereco: "Av. Brigadeiro Faria Lima, 3001", horario: "Todos os dias · 10h às 3h" },
+        { num: 4, nome: "ATLÂNTICA", regiao: "Zona Sul", endereco: "Av. Atlântica, 2699", horario: "20h às 2h" },
+        { num: 6, nome: "MIGUEL ESTEFANO", regiao: "Zona Sul", endereco: "Av. Miguel Estefano, 1930", horario: "20h às 2h" },
+        { num: 7, nome: "JABAQUARA", regiao: "Zona Sul", endereco: "Av. Eng. Armando de Arruda Pereira, 3204", horario: "Terça à sábado · 18h às 00h",
+          ifood: "https://www.ifood.com.br/delivery/sao-paulo-sp/chico-grill-jabaquara-vila-fachini/bc1c218c-c3b1-4cf7-ac99-15120d965e6e" },
+        { num: 9, nome: "CUPECÊ", regiao: "Zona Sul", endereco: "Av. Santa Fonso, 44", horario: "Segunda à sábado · 20h às 2h", whatsapp: "5511985270030" },
+        { num: 10, nome: "CAPÃO", regiao: "Zona Sul", endereco: "Av. Comendador Sant'Anna, 1099", horario: "Terça à domingo" },
+        { num: 11, nome: "ABRÃO DE MORAES", regiao: "Zona Sul", endereco: "Rua Don Antônio Galvão, 340", horario: "Segunda à sábado · 20h às 2h" },
+        { num: 12, nome: "HELIÓPOLIS", regiao: "Zona Sul", endereco: "Estrada das Lágrimas, 2100", horario: "Segunda à sábado · 20h às 2h", whatsapp: "5511949556689" },
+        { num: 13, nome: "PINHEIROS", regiao: "Zona Sul", endereco: "Rua Butantã, 268", horario: "Segunda à sábado · 20h30 às 2h" },
+        { num: 17, nome: "SABARÁ", regiao: "Zona Sul", endereco: "Av. Nossa Senhora do Sabará, 4374", horario: "19h às 1h" },
+        { num: 18, nome: "SP MARKET", regiao: "Zona Sul", endereco: "Av. Octalles Marcondes Ferreira", horario: "18h às 2h" },
+        { num: 19, nome: "JAGUARÉ", regiao: "Zona Oeste", endereco: "Praça Professor Luis Gonzaga, 10", horario: "20h às 2h" },
+        { num: 20, nome: "RAPOSO", regiao: "Zona Oeste", endereco: "Rua Bernardo dos Santos, 14", horario: "Todos os dias · 20h às 2h" },
+        { num: 22, nome: "TABOÃO DA SERRA", regiao: "Zona Oeste", endereco: "Estr. Kizaemon Takeuti, 2425", horario: "18h30 às 2h" },
+        { num: 24, nome: "VILA FORMOSA", regiao: "Zona Leste", endereco: "Praça Sampaio Vidal", horario: "16h30 às 2h", whatsapp: "5511946304961" },
+        { num: 27, nome: "CASA VERDE", regiao: "Zona Norte", endereco: "Av. Engenheiro Caetano Álvares, 2220", horario: "20h às 2h" },
+        { num: 35, nome: "FREGUESIA DO Ó", regiao: "Zona Norte", endereco: "Av. Min. Petrônio Portela, 555", horario: "Segunda à sábado · 20h às 2h" },
+        { num: 28, nome: "DIADEMA CAMPANÁRIO", regiao: "Grande SP", endereco: "Av. Brasília, 398", horario: "Quarta à segunda · 20h às 00h" },
+        { num: 29, nome: "SÃO BERNARDO", regiao: "Grande SP", endereco: "Av. Marechal Deodoro, 2690", horario: "Não abre domingo", whatsapp: "5511959286860" },
+        { num: 30, nome: "SANTO EDUARDO", regiao: "Grande SP", endereco: "Padre Nelson José Nigris", horario: "18h30 às 2h" },
+        { num: 31, nome: "ITAPE", regiao: "Interior", endereco: "Victor Manzini", horario: "19h às 00h" },
+        { num: 33, nome: "MEGA LOJA", regiao: "Mega Loja", endereco: "Av. Atlântica, 4393", horario: "19h às 2h" },
+        { num: 37, nome: "INAMAR", regiao: "Grande SP", endereco: "Av. Antônio Silva Cunha Bueno, 614 · Diadema", horario: "Segunda a sábado · 20h às 2h" },
+        { num: 38, nome: "GUARULHOS", regiao: "Grande SP", endereco: "Av. Francisco Conde, 224 · Guarulhos", horario: "Terça a domingo · 17h às 1h" },
+        { num: 39, nome: "VILA MATILDE", regiao: "Zona Leste", endereco: "Praça da Toco · Vila Matilde", horario: "Todos os dias · a partir das 19h", whatsapp: "5511946304961" },
+        { num: 42, nome: "EMBU DAS ARTES", regiao: "Grande SP", endereco: "Av. Elias Yazbek, 567 · Embu das Artes", horario: "A confirmar" },
+        { num: 43, nome: "ARTUR ALVIM", regiao: "Zona Leste", endereco: "Praça do Morcegão", horario: "Todos os dias · 19h30 às 2h", whatsapp: "5511946304961" },
+        { num: 44, nome: "OURIVES", regiao: "Zona Leste", endereco: "Rua Luiz Feriani, 282", horario: "Segunda a sábado · 19h às 1h", whatsapp: "5511981520706" },
+        { num: 45, nome: "SHOP. TABOÃO", regiao: "Zona Oeste", endereco: "Rua Guanabara, 255", horario: "Terça a sábado · 18h às 2h · Domingo 16h às 00h" },
+        { num: 47, nome: "ALTO BOAVISTA", regiao: "Zona Sul", endereco: "Rua Padre José de Anchieta, 964", horario: "Domingo a 5ª · 17h30 às 00h · 6ª e sábado 17h30 às 1h" },
+        { num: 48, nome: "DIADEMA SANTO ANDRÉ", regiao: "Grande SP", endereco: "Escola de Samba Vila Alice", horario: "Dom 18h30-00h · Ter-Qui 18h30-23h30 · Sex-Sáb 18h30-00h30" },
+      ];
+
+      const sheet = document.getElementById("storesSheet");
+      const listEl = document.getElementById("storesList");
+      const countEl = document.getElementById("storesCount");
+      const searchEl = document.getElementById("storesSearch");
+      let filtro = "todas", busca = "", lastFocus = null;
+
+      const norm = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+      const title = (t) => t.toLowerCase().replace(/(^|\s|\.)\S/g, (m) => m.toUpperCase()).replace(/ (D[aeo]s?|E) /g, (m) => m.toLowerCase());
+
+      function renderStores() {
+        const q = norm(busca.trim());
+        const lista = lojas.filter((l) =>
+          (filtro === "todas" || l.regiao === filtro) &&
+          (!q || norm(l.nome + " " + l.endereco + " " + l.regiao).includes(q))
+        );
+        countEl.innerHTML = `<b>${lista.length}</b> unidade${lista.length !== 1 ? "s" : ""}`;
+        if (!lista.length) {
+          listEl.innerHTML = `<div class="empty">Nenhuma unidade encontrada.<br />Tente outro bairro ou região.</div>`;
+          return;
+        }
+        let html = "", last = "";
+        lista.forEach((l) => {
+          if (filtro === "todas" && l.regiao !== last) { last = l.regiao; html += `<div class="region">${l.regiao}</div>`; }
+          const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Chico Grill ${l.nome} ${l.endereco} São Paulo`)}`;
+          const nome = title(l.nome);
+          const wa = l.whatsapp
+            ? `<a class="u-btn wa" href="https://api.whatsapp.com/send/?phone=${l.whatsapp}&text=${encodeURIComponent("Olá! Gostaria de mais informações.")}" target="_blank" rel="noopener" aria-label="WhatsApp ${nome}"><img src="icons/whatsapp.svg" alt="" /></a>` : "";
+          const ifd = l.ifood
+            ? `<a class="u-btn ifd" href="${l.ifood}" target="_blank" rel="noopener" aria-label="iFood ${nome}"><img src="icons/ifood.svg" alt="" /></a>` : "";
+          html += `
+            <div class="unit">
+              <div class="unit-info">
+                <div class="unit-name">${nome}</div>
+                <div class="unit-meta">${l.endereco.replace(/,\s*\d+/, "")} · ${l.horario}</div>
+              </div>
+              <div class="unit-actions">
+                ${ifd}${wa}<a class="u-btn" href="${maps}" target="_blank" rel="noopener" aria-label="Rota para ${nome} no Google Maps"><img src="icons/google-maps.svg" alt="" /></a>
+              </div>
+            </div>`;
+        });
+        listEl.innerHTML = html;
+      }
+
+      function openStores() {
+        lastFocus = document.activeElement;
+        renderStores();
+        sheet.classList.add("open");
+        sheet.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        pause();
+        setTimeout(() => document.getElementById("closeStores").focus(), 50);
+      }
+      function closeStores() {
+        sheet.classList.remove("open");
+        sheet.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        resume();
+        if (lastFocus) lastFocus.focus();
+      }
+
+      document.getElementById("openStores").addEventListener("click", openStores);
+      document.getElementById("closeStores").addEventListener("click", closeStores);
+      sheet.addEventListener("click", (e) => { if (e.target === sheet) closeStores(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && sheet.classList.contains("open")) closeStores(); });
+      searchEl.addEventListener("input", (e) => { busca = e.target.value; renderStores(); });
+      document.querySelectorAll("#storesFilters .chip").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#storesFilters .chip").forEach((b) => b.classList.remove("on"));
+          btn.classList.add("on");
+          filtro = btn.dataset.filter;
+          renderStores();
+        })
+      );
+      // link direto: .../v2/#unidades abre o modal
+      if (location.hash === "#unidades") openStores();
+    </script>
+  </body>
+</html>
