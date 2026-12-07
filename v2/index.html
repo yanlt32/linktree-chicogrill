@@ -54,7 +54,37 @@
       }
 
       /* ── entrada única ao carregar ── */
-      .page > * { animation: rise 0.7s var(--ease) both; }
+      /* ── SPLASH (igual ao original) ── */
+      #splash {
+        position: fixed; inset: 0; z-index: 9999;
+        background: var(--bg);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+        transition: opacity 0.6s ease, visibility 0.6s ease;
+      }
+      #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+      .splash-word {
+        display: flex; align-items: baseline;
+        font-weight: 900; font-stretch: 72%; font-size: 3.6rem; letter-spacing: 0.04em;
+        text-transform: uppercase; line-height: 1;
+        opacity: 0; animation: splashIn 0.9s var(--ease) 0.2s forwards;
+      }
+      .splash-word .g { color: var(--accent); }
+      .splash-line {
+        width: 0; height: 2px;
+        background: linear-gradient(90deg, var(--accent-deep), var(--accent));
+        animation: splashLine 0.7s ease 0.9s forwards;
+      }
+      .splash-sub {
+        font-size: 0.68rem; font-weight: 600; letter-spacing: 0.32em; text-transform: uppercase; color: #5b554f;
+        opacity: 0; animation: splashSub 0.6s ease 1.4s forwards;
+      }
+      @keyframes splashIn { from { opacity: 0; transform: scale(0.88) translateY(8px); } to { opacity: 1; transform: none; } }
+      @keyframes splashLine { to { width: 240px; } }
+      @keyframes splashSub { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+      /* a página só entra depois do splash */
+      .page > * { animation: rise 0.7s var(--ease) both; animation-play-state: paused; }
+      body.ready .page > * { animation-play-state: running; }
       .page > *:nth-child(2) { animation-delay: 0.06s; }
       .page > *:nth-child(3) { animation-delay: 0.12s; }
       .page > *:nth-child(4) { animation-delay: 0.18s; }
@@ -447,6 +477,13 @@
     </style>
   </head>
   <body>
+    <!-- SPLASH -->
+    <div id="splash" aria-hidden="true">
+      <div class="splash-word"><span>Chico</span><span class="g">Grill</span></div>
+      <div class="splash-line"></div>
+      <div class="splash-sub">desde 2000 · São Paulo</div>
+    </div>
+
     <main class="page">
       <!-- TOPO -->
       <header class="top">
@@ -479,7 +516,7 @@
         <button class="tap next" type="button" aria-label="Próximo destaque"></button>
         <div class="story-copy">
           <h1 class="story-title" id="storyTitle">Burger de costela <span class="hl">na brasa</span></h1>
-          <a class="story-item" id="storyItem" href="../cardapio.jpg" target="_blank">
+          <a class="story-item" id="storyItem" href="cardapio-novo.jpg" target="_blank">
             <span class="k">Cardápio</span>
             <span class="n" id="storyName">Big Jojo</span>
             <span class="p" id="storyPrice">R$ 29</span>
@@ -534,13 +571,13 @@
       </div>
 
       <!-- CARDÁPIO -->
-      <a class="menu" href="../cardapio.jpg" target="_blank">
-        <div class="menu-thumb"><img src="../cardapio.jpg" alt="Cardápio Chico Grill" loading="lazy" /></div>
+      <a class="menu" href="cardapio-novo.jpg" target="_blank">
+        <div class="menu-thumb"><img src="cardapio-novo.jpg" alt="Cardápio Chico Grill" loading="lazy" /></div>
         <div class="menu-body">
           <div class="menu-title">Cardápio</div>
           <div class="menu-prices">
-            <span>Burgers <b>R$ 15 a 39</b></span>
-            <span>Espetos <b>R$ 11</b></span>
+            <span>Burgers <b>R$ 16 a 41</b></span>
+            <span>Espetos <b>R$ 12</b></span>
           </div>
           <div class="menu-open">Ver completo →</div>
         </div>
@@ -640,15 +677,15 @@
          Fotos reais do site chicogrill.com.br. pos = enquadramento da foto no card vertical. */
       const SLIDES = [
         { img: "fotos/toguro-1200.jpg", pos: "46% 50%", alt: "Big Toguro, burger triplo de costela com cheddar e barbecue",
-          title: 'Triplo de costela. <span class="hl">Sem dó.</span>', name: "Big Toguro", price: "R$ 39" },
+          title: 'Triplo de costela. <span class="hl">Sem dó.</span>', name: "Big Toguro", price: "R$ 41" },
         { img: "fotos/jojo-1200.jpg", pos: "45% 50%", alt: "Big Jojo, burger duplo de costela com cheddar",
-          title: 'Duplo, <span class="hl">escorrendo</span>', name: "Big Jojo", price: "R$ 29" },
-        { img: "fotos/naja-1200.jpg", pos: "40% 50%", alt: "Big Najila, burger artesanal de costela com cheddar e vinagrete",
-          title: 'O mais <span class="hl">pedido</span>', name: "Big Najila", price: "R$ 18" },
+          title: 'Duplo, <span class="hl">escorrendo</span>', name: "Big Jojo", price: "R$ 31" },
+        { img: "fotos/naja-1200.jpg", pos: "40% 50%", alt: "Big Nagila, burger artesanal de costela com cheddar e vinagrete",
+          title: 'O mais <span class="hl">pedido</span>', name: "Big Nagila", price: "R$ 19" },
         { img: "fotos/duplo-1200.jpg", pos: "36% 50%", alt: "Lanche de espeto no pão com molho especial",
-          title: 'Espeto <span class="hl">no pão</span>', name: "Lanche de espeto", price: "R$ 15" },
+          title: 'Espeto <span class="hl">no pão</span>', name: "Lanche de espeto", price: "R$ 16" },
         { img: "fotos/b-1200.jpg", pos: "55% 50%", alt: "Espetos de carne com limão, vinagrete e farofa",
-          title: 'Espeto <span class="hl">no ponto</span>', name: "Espetos", price: "R$ 11" },
+          title: 'Espeto <span class="hl">no ponto</span>', name: "Espetos", price: "R$ 12" },
       ];
       const DURATION = 4500;
 
@@ -719,7 +756,16 @@
       document.addEventListener("visibilitychange", () => (document.hidden ? pause() : resume()));
 
       show(0);
-      if (!reduce) raf = requestAnimationFrame(tick);
+
+      /* ─── SPLASH → libera a página e começa o stories ─── */
+      function startPage() {
+        document.getElementById("splash").classList.add("hide");
+        document.body.classList.add("ready");
+        show(0);
+        if (!reduce && !raf) raf = requestAnimationFrame(tick);
+      }
+      if (reduce || location.hash === "#unidades") startPage();
+      else window.addEventListener("load", () => setTimeout(startPage, 2200));
 
       /* ─── UNIDADES (mesmos dados do index.html original) ─── */
       const lojas = [
